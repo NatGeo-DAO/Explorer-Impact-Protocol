@@ -1,4 +1,4 @@
-[![Smart Contract CI](https://github.com)](https://github.com)
+[![Smart Contract CI](https://github.com/NatGeo-DAO)](https://github.com/NatGeo-DAO)
 
 
 # Explorer-Impact-Protocol
