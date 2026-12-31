@@ -11,8 +11,18 @@ By attaching a lightweight cryptographic attestation and naming layer (.natgeo) 
 
 2. Integration Architecture (Plugging Into Existing Infrastructure)
 
-Show Code
-Download diagram SVG
+[Existing NGS Stack]                        [Proposed Verifiable Layer]
+────────────────────                        ───────────────────────────
+Auth0 Identity Tenant ──(OIDC / JWT)──────► ERC-4337 Passkey / Subdomain Issuer
+(auth0-authorization)                       └─► Issues <explorer>.natgeo credentials
+
+marapp-workers (Python)                     Signed Telemetry Oracle (AWS Lambda)
+(Google Earth Engine) ──(SHA-256 Hash)────► └─► Publishes to telemetry.natgeo
+                                                └─► Unlocks MilestoneEscrow.sol
+
+Deep Sea / CameraTraps ──(C2PA Manifest)──► MediaProvenanceRegistry.sol
+(Field Hardware)                            └─► Verifiable via photoark.natgeo
+
 
 3. Three Direct Integration Points
 
