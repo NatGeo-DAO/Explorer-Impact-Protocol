@@ -1,0 +1,21 @@
+{
+  "name": "explorer-impact-protocol",
+  "version": "0.1.0",
+  "description": "Independent Web2.5 sandbox & reference architecture for DeSci provenance, verifiable field telemetry, gasless visitor credentials, and milestone-based conservation escrows.",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network baseSepolia",
+    "deploy:local": "hardhat run scripts/deploy.ts --network hardhat"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.5",
+    "typescript": "^5.4.5"
+  }
+}
