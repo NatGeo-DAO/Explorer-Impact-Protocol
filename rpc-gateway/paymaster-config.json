@@ -1,0 +1,30 @@
+{
+  "network": "base-sepolia",
+  "chainId": 84532,
+  "rpcEndpoint": "https://sandbox.natgeo",
+  "paymasterPolicy": {
+    "policyName": "museum-visitor-gasless-sponsorship",
+    "sponsorAllGas": true,
+    "maxGasPerUserOp": "350000",
+    "dailyUserOpLimitPerPass": 10,
+    "allowlistedContracts": [
+      {
+        "name": "ExplorerPassSBT",
+        "allowedSelectors": ["issuePass(address,string,string)"]
+      },
+      {
+        "name": "QuadraticGrantPool",
+        "allowedSelectors": ["castBallot(uint256[])"]
+      },
+      {
+        "name": "NatGeoSubdomainResolver",
+        "allowedSelectors": ["resolve(string)"]
+      }
+    ],
+    "blockedActions": [
+      "erc20_transfers",
+      "secondary_nft_transfers",
+      "unverified_external_calls"
+    ]
+  }
+}
