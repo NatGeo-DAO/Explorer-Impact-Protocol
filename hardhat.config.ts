@@ -10,8 +10,9 @@ const DEPLOYER_PRIVATE_KEY =
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: "0.8.24",
+    version: "0.8.28",
     settings: {
+      evmVersion: "cancun",
       optimizer: {
         enabled: true,
         runs: 200,
@@ -19,7 +20,9 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
-    hardhat: {},
+    hardhat: {
+      hardfork: "cancun",
+    },
     baseSepolia: {
       url: process.env.BASE_SEPOLIA_RPC_URL || "https://base.org",
       accounts: [DEPLOYER_PRIVATE_KEY],
